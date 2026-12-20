@@ -1,0 +1,407 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #240b36, #5c1657, #1c0b2b);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card-container {
+    width: 100%;
+    max-width: 680px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4);
+}
+
+.welcome {
+    max-width: 540px;
+}
+
+.heart {
+    font-size: 46px;
+    margin-bottom: 6px;
+    animation: beat 1.4s infinite ease-in-out;
+}
+
+@keyframes beat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 14px 0 10px;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.birthday-owner {
+    font-size: 14px;
+    color: #ffd6e2;
+    margin-bottom: 10px;
+    opacity: 0.92;
+}
+
+.music-player {
+    margin: 14px auto 18px;
+    width: 100%;
+}
+
+/* العداد التنازلي */
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0 22px;
+    direction: ltr;
+}
+
+.countdown>div {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 12px 6px;
+}
+
+.countdown span {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.countdown small {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* نموذج الدخول */
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+#loginForm input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+#loginForm input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#loginMessage {
+    margin-top: 10px;
+    min-height: 22px;
+    color: #ffb3c8;
+    font-size: 14px;
+}
+
+/* الأزرار */
+.btn-primary,
+.btn-secondary,
+.nav-tab,
+.envelope {
+    cursor: pointer;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary,
+.envelope {
+    background: linear-gradient(135deg, #ff4d7e, #b83280);
+    box-shadow: 0 6px 18px rgba(255, 77, 126, 0.35);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    margin-top: 12px;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.nav-tab:hover,
+.envelope:hover {
+    transform: translateY(-2px);
+}
+
+/* شريط التنقل بين الصفحات */
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.nav-tab {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-tab.active {
+    background: linear-gradient(135deg, #ff4d7e, #b83280);
+    box-shadow: 0 4px 16px rgba(255, 77, 126, 0.45);
+}
+
+/* الظروف والرسائل سطر بسطر */
+.envelopes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.message-box {
+    margin-top: 16px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.lines-box {
+    text-align: right;
+    line-height: 1.95;
+    font-size: 15px;
+}
+
+.line-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    margin-bottom: 8px;
+}
+
+.line-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.end-heart {
+    margin-top: 12px;
+    font-size: 32px;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.end-heart.show {
+    opacity: 1;
+    transform: scale(1);
+    animation: beat 1.4s infinite ease-in-out;
+}
+
+/* صفحة الصور الرومانسية */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+    align-items: start;
+}
+
+.polaroid-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fff0f5 100%);
+    padding: 10px 10px 18px;
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(20px) rotate(var(--tilt, 0deg));
+    transition: opacity 0.6s ease, transform 0.45s ease, box-shadow 0.35s ease;
+}
+
+.polaroid-card.show {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+}
+
+.polaroid-card:hover {
+    transform: translateY(-6px) rotate(0deg) scale(1.03);
+    box-shadow: 0 20px 40px rgba(255, 77, 126, 0.4);
+}
+
+.polaroid-card img {
+    width: 100%;
+    max-height: 360px;
+    height: auto;
+    object-fit: contain;
+    background: #1b0929;
+    border-radius: 10px;
+    display: block;
+}
+
+.polaroid-card.missing-photo img {
+    display: none;
+}
+
+.missing-badge {
+    min-height: 240px;
+    height: auto;
+    border-radius: 10px;
+    background: #240b36;
+    color: #ffd6e2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    font-size: 13px;
+    border: 1px dashed rgba(255, 94, 142, 0.6);
+}
+
+.polaroid-caption {
+    color: #3d1238;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin-top: 12px;
+    padding: 0 4px;
+}
+
+/* صفحة بوكيه الورد بالليزر الأحمر */
+.bouquet-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(255, 30, 77, 0.14), rgba(10, 2, 16, 0.85) 70%);
+    border-radius: 24px;
+    padding: 18px 12px 24px;
+    border: 1px solid rgba(255, 77, 126, 0.3);
+    overflow: hidden;
+}
+
+#bouquetSvg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+}
+
+.draw-path {
+    stroke-dasharray: var(--path-len, 600);
+    stroke-dashoffset: var(--path-len, 600);
+    fill: none;
+}
+
+.laser-dot {
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px #ff1e4d);
+    transition: opacity 0.25s ease;
+}
+
+.bouquet-stage.drawing .laser-dot {
+    opacity: 1;
+}
+
+/* كلمة بحبك الكريتف */
+.love-text {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    color: #fff;
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #ff2e63,
+        0 0 36px #ff1e4d;
+    opacity: 0;
+    transform: scale(0.75) translateY(12px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.love-text.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    animation: shinePulse 2.2s infinite ease-in-out;
+}
+
+@keyframes shinePulse {
+
+    0%,
+    100% {
+        text-shadow:
+            0 0 8px #ffffff,
+            0 0 18px #ff2e63,
+            0 0 34px #ff1e4d;
+    }
+
+    50% {
+        text-shadow:
+            0 0 14px #ffffff,
+            0 0 30px #ff5e8e,
+            0 0 55px #ff1e4d;
+    }
+}
+
+.love-text small {
+    font-size: 30px;
+    margin-right: 6px;
+}
+
+.love-sub {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-top: 8px;
+    color: #ffe6ee;
+    text-shadow: 0 0 12px rgba(255, 77, 126, 0.85);
+}

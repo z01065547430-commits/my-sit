@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tooti's Birthday ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- شاشة البداية وتسجيل الدخول -->
+    <section id="loginScreen">
+        <main class="card-container welcome">
+            <div class="heart">❤️</div>
+            <h1>كل سنة وانتي طيبة يا توتي</h1>
+
+            <div class="music-player">
+                <h2>الأغنية اللي بتحبيها ❤️</h2>
+                <div id="customAudioHost"></div>
+            </div>
+
+            <p class="subtitle">فيه مفاجأة صغيرة مستنياكي...</p>
+
+            <div class="countdown">
+                <div><span id="days">00</span><small>يوم</small></div>
+                <div><span id="hours">00</span><small>ساعة</small></div>
+                <div><span id="minutes">00</span><small>دقيقة</small></div>
+                <div><span id="seconds">00</span><small>ثانية</small></div>
+            </div>
+
+            <h2>بس الأول... اكتبي كلمة السر ❤️</h2>
+
+            <form id="loginForm">
+                <input type="password" id="password" placeholder="كلمة السر" required>
+                <button type="submit" class="btn-primary">دخول ❤️</button>
+            </form>
+
+            <p id="loginMessage"></p>
+        </main>
+    </section>
+
+    <!-- المحتوى الداخلي (الأقسام) -->
+    <section id="mainContent" class="hidden">
+        <div class="card-container main-box">
+
+            <!-- شريط التنقل بين الصفحات -->
+            <nav class="section-nav" aria-label="أقسام المفاجأة">
+                <button type="button" class="nav-tab active" data-target="sec-envelopes">الظروف 💌</button>
+                <button type="button" class="nav-tab" data-target="sec-gallery">صورنا 📸</button>
+                <button type="button" class="nav-tab" data-target="sec-bouquet">بوكيه ورد 🌹</button>
+                <button type="button" class="nav-tab" data-target="sec-final">الختام 🎁</button>
+            </nav>
+
+            <!-- صفحة 1: الظروف -->
+            <div id="sec-envelopes" class="page-section active">
+                <h2>أحلى مفاجأة ليكي ❤️</h2>
+                <p class="subtitle">افتحي كل ظرف واقري الكلام اللي مستنيكي</p>
+
+                <div class="envelopes">
+                    <button type="button" class="envelope" data-message="message1">الظرف الأول 💌</button>
+                    <button type="button" class="envelope" data-message="message2">الظرف الثاني 💌</button>
+                    <button type="button" class="envelope" data-message="message3">الظرف الثالث 💌</button>
+                </div>
+
+                <div id="envelopeContent" class="message-box hidden">
+                    <div id="envelopeText" class="lines-box"></div>
+                    <button type="button" id="closeEnvelope" class="btn-secondary">إغلاق</button>
+                </div>
+            </div>
+
+            <!-- صفحة 2: الصور والجمل الرومانسية -->
+            <div id="sec-gallery" class="page-section hidden">
+                <h2>صورنا وذكرياتنا 📸</h2>
+                <p class="subtitle">كل صورة هنا ليها حكاية وضحكة في قلبي</p>
+                <div id="galleryGrid" class="gallery-grid"></div>
+            </div>
+
+            <!-- صفحة 3: بوكيه الورد بالليزر الأحمر + اللمعة البيضاء + كلمة بحبك -->
+            <div id="sec-bouquet" class="page-section hidden">
+                <h2>بوكيه ورد ليكي 🌹</h2>
+                <p class="birthday-owner">لأحلى توتي — صاحبة اليوم ده كله 🎂</p>
+                <div class="bouquet-stage">
+                    <svg id="bouquetSvg" viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- توهج الليزر الأحمر -->
+                            <filter id="laserGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="4" result="blur1" />
+                                <feGaussianBlur stdDeviation="8" result="blur2" />
+                                <feMerge>
+                                    <feMergeNode in="blur2" />
+                                    <feMergeNode in="blur1" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+
+                            <!-- لمعة بيضاء متحركة -->
+                            <linearGradient id="whiteShine" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#ff1e4d" stop-opacity="1" />
+                                <stop offset="45%" stop-color="#ff1e4d" stop-opacity="1" />
+                                <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+                                <stop offset="55%" stop-color="#ff1e4d" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#ff1e4d" stop-opacity="1" />
+                                <animateTransform attributeName="gradientTransform" type="translate" from="-1 0"
+                                    to="1 0" dur="2.6s" repeatCount="indefinite" />
+                            </linearGradient>
+                        </defs>
+
+                        <g filter="url(#laserGlow)" fill="none" stroke="url(#whiteShine)" stroke-width="2.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+
+                            <!-- ورق البوكيه (القرطاس) -->
+                            <path class="draw-path" d="M 105 180 L 180 340 L 255 180" />
+                            <path class="draw-path" d="M 90 165 Q 180 215 270 165" />
+                            <path class="draw-path" d="M 105 180 Q 130 230 180 250 Q 230 230 255 180" />
+
+                            <!-- فيونكة البوكيه -->
+                            <path class="draw-path" d="M 180 265 C 145 245, 130 285, 180 275" />
+                            <path class="draw-path" d="M 180 265 C 215 245, 230 285, 180 275" />
+                            <path class="draw-path" d="M 176 274 L 158 320" />
+                            <path class="draw-path" d="M 184 274 L 202 320" />
+
+                            <!-- السيقان والأوراق -->
+                            <path class="draw-path" d="M 180 255 L 180 120" />
+                            <path class="draw-path" d="M 180 255 Q 150 190 130 140" />
+                            <path class="draw-path" d="M 180 255 Q 210 190 230 140" />
+                            <path class="draw-path" d="M 145 190 Q 110 175 118 205 Q 138 208 145 190" />
+                            <path class="draw-path" d="M 215 190 Q 250 175 242 205 Q 222 208 215 190" />
+
+                            <!-- الوردة الوسطى الكبيرة -->
+                            <path class="draw-path"
+                                d="M 180 96 C 170 84, 152 94, 160 108 C 166 118, 194 118, 200 108 C 208 94, 190 84, 180 96 Z" />
+                            <path class="draw-path"
+                                d="M 180 102 C 174 96, 174 108, 180 108 C 186 108, 186 96, 180 102" />
+                            <path class="draw-path" d="M 156 106 C 142 98, 145 78, 165 76 C 173 75, 178 82, 180 86" />
+                            <path class="draw-path" d="M 204 106 C 218 98, 215 78, 195 76 C 187 75, 182 82, 180 86" />
+                            <path class="draw-path"
+                                d="M 162 118 C 148 130, 170 142, 180 132 C 190 142, 212 130, 198 118" />
+
+                            <!-- الوردة اليسرى -->
+                            <path class="draw-path"
+                                d="M 126 122 C 115 112, 100 122, 108 134 C 115 144, 140 144, 146 134 C 152 122, 138 112, 126 122 Z" />
+                            <path class="draw-path"
+                                d="M 105 130 C 94 120, 100 102, 118 104 C 128 105, 132 112, 134 116" />
+                            <path class="draw-path"
+                                d="M 110 142 C 102 154, 122 162, 132 154 C 142 160, 152 146, 144 138" />
+
+                            <!-- الوردة اليمنى -->
+                            <path class="draw-path"
+                                d="M 234 122 C 223 112, 208 122, 216 134 C 223 144, 248 144, 254 134 C 260 122, 246 112, 234 122 Z" />
+                            <path class="draw-path"
+                                d="M 255 130 C 266 120, 260 102, 242 104 C 232 105, 228 112, 226 116" />
+                            <path class="draw-path"
+                                d="M 250 142 C 258 154, 238 162, 228 154 C 218 160, 208 146, 216 138" />
+
+                            <!-- وردة صغيرة أعلى اليسار -->
+                            <path class="draw-path"
+                                d="M 150 66 C 142 58, 132 66, 138 76 C 144 84, 160 84, 164 76 C 168 66, 158 58, 150 66 Z" />
+
+                            <!-- وردة صغيرة أعلى اليمين -->
+                            <path class="draw-path"
+                                d="M 210 66 C 202 58, 192 66, 198 76 C 204 84, 220 84, 224 76 C 228 66, 218 58, 210 66 Z" />
+                        </g>
+
+                        <!-- نقطة الليزر المتحركة أثناء الحفر -->
+                        <circle id="laserTip" class="laser-dot" r="5" fill="#ffffff" stroke="#ff1e4d" stroke-width="3"
+                            cx="0" cy="0" />
+                    </svg>
+
+                    <div id="loveText" class="love-text">
+                        <span>بـ</span><span>حـ</span><span>بـ</span><span>ك</span>
+                        <small>❤️</small>
+                        <p class="love-sub">كل سنة وانتي أغلى ما في حياتي</p>
+                    </div>
+
+                    <button type="button" id="replayBouquet" class="btn-secondary">عيد الرسم تاني ✨</button>
+                </div>
+            </div>
+
+            <!-- صفحة 4: الختام -->
+            <div id="sec-final" class="page-section hidden">
+                <h2>المفاجأة الأخيرة 🎁</h2>
+                <button type="button" id="finalButton" class="btn-primary">افتحي الرسالة الأخيرة ❤️</button>
+                <div id="finalLetter" class="message-box hidden">
+                    <div id="finalText" class="lines-box"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
