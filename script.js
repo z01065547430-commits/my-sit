@@ -12,12 +12,12 @@ const customMessages = {
 // الرسالة الختامية (تظهر سطر بسطر)
 const finalCustomMessage = "وقبل ما تمشي من هنا عاوز أقولك حاجة يا توتي\n\nعارفة يمكن مهما كتبت ومهما حاولت أوصفلك مكانتك عندي مش هعرف أوصل كل اللي جوايا بس حبيت أعملك الحكاية الصغيرة دي عشان أفكرك إنك مش مجرد شخص عدى في حياتي انتي ليكي تفاصيل وذكريات ومواقف كتير محفورة جوايا\n\nأنا لسه فاكر ضحكتنا وهزارنا ومشاوِيرنا وكل مرة كنا بنبقى مبسوطين فيها من غير ما نحتاج أي حاجة غير إننا نكون مع بعض وفاكر قد إيه كانت أبسط اللحظات معاكي بتعمل فرق كبير في يومي\n\nعارفة أنا مش عارف المستقبل مخبيلنا إيه بس كل اللي أتمناه إن ربنا يكتبلك الخير والفرحة في كل خطوة وإنك تفضلي دايما مبسوطة وناجحة وتوصلي لكل حاجة بتحلمي بيها\n\nونفسي يكون لينا ذكريات كتير لسه مستنيانا ونضحك فيها على حاجات صغيرة ونعيش تفاصيل جديدة نفتكرها بعد سنين ونبتسم زي ما بنبتسم لما نفتكر أيامنا الحلوة\n\nوفي النهاية عاوزك تفتكري إن فيه حد بيحب يشوفك مبسوطة وإن ضحكتك من الحاجات اللي بتفرحه وإنك هتفضلي دايما توتي اللي ليها مكان مميز في قلبه\n\nكل سنة وانتي طيبة يا حبيبتي وكل سنة وانتي أجمل حكاية وأحلى صدفة وأغلى إنسانة\n\nبحبك يا توتي";
 
-// صورك الـ 4 (مع فحص تلقائي للامتدادات)
+// صورك الـ 4 (مباشرة في الجذر مع فحص تلقائي للامتدادات)
 const memoriesData = [
-    { src: "images/photo-1.jpeg", caption: "أول ذكرى لينا وهنا بدأت الحكاية ❤️" },
-    { src: "images/photo-2.jpeg", caption: "تفصيلة تانية بحبها من قلبي ✨" },
-    { src: "images/photo-3.jpeg", caption: "كل لحظة معاكي بتفرق في يومي 🌹" },
-    { src: "images/photo-4.jpeg", caption: "أحلى ضحكة وأغلى إنسانة في دنيتي 💕" }
+    { src: "photo-1.jpeg", caption: "أول ذكرى لينا وهنا بدأت الحكاية ❤️" },
+    { src: "photo-2.jpeg", caption: "تفصيلة تانية بحبها من قلبي ✨" },
+    { src: "photo-3.jpeg", caption: "كل لحظة معاكي بتفرق في يومي 🌹" },
+    { src: "photo-4.jpeg", caption: "أحلى ضحكة وأغلى إنسانة في دنيتي 💕" }
 ];
 
 // ========= 2. مشغل الأغنية المعزول (Shadow DOM) =========
@@ -89,7 +89,7 @@ if (audioHost) {
             }
         </style>
 
-        <audio id="bgMusic" src="music/song.mp3" preload="metadata" loop></audio>
+        <audio id="bgMusic" src="song.mp3" preload="metadata" loop></audio>
 
         <div class="card">
             <button type="button" id="play" aria-label="تشغيل أو إيقاف">▶</button>
@@ -180,8 +180,9 @@ const galleryGrid = document.getElementById("galleryGrid");
 const tilts = ["-2.5deg", "2deg", "-1.5deg", "2.5deg"];
 
 function loadImageWithExtensions(img, card, baseSrc) {
-    const match = baseSrc.match(/^(.*)\.(jpeg|jpg|png|webp)$/i);
-    const stem = match ? match[1] : baseSrc;
+    const cleanSrc = baseSrc.replace(/^(\.\/|images\/|music\/)+/i, "");
+    const match = cleanSrc.match(/^(.*)\.(jpeg|jpg|png|webp)$/i);
+    const stem = match ? match[1] : cleanSrc;
     const originalExt = match ? match[2].toLowerCase() : "jpeg";
     const candidates = [
         `${stem}.${originalExt}`,
@@ -199,7 +200,7 @@ function loadImageWithExtensions(img, card, baseSrc) {
             if (!card.querySelector(".missing-badge")) {
                 const badge = document.createElement("div");
                 badge.className = "missing-badge";
-                badge.innerHTML = `<strong>الصورة مش موجودة</strong><span>${baseSrc}</span>`;
+                badge.innerHTML = `<strong>الصورة مش موجودة</strong><span>${cleanSrc}</span>`;
                 card.prepend(badge);
             }
             return;
